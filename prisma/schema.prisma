@@ -9,10 +9,18 @@ datasource db {
   provider = "postgresql"
 }
 
-model Item {
+model Login {
   id        String   @id @default(cuid())
   name      String
-  description String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  password String
+}
+
+model Animal {
+  id        String   @id @default(cuid())
+  name      String
+  imageUrl String
+  age Int
+  gender String
+  size String
+  type String
 }
