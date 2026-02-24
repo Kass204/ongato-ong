@@ -12,22 +12,20 @@ export async function GET(request: Request) {
 
     const where: any = {};
 
-
     try {
         const animals = await prisma.animal.findMany({
-            take: limit + 1, // Fetch one more to check for next page
+            take: limit + 1,
             cursor: cursor ? { id: cursor } : undefined,
-            skip: cursor ? 1 : 0, // Skip the cursor itself
+            skip: cursor ? 1 : 0,
             where,
             orderBy: {
-                id: "desc", // Or createdAt if added
+                id: "desc",
             },
         });
 
         let nextCursor: string | undefined = undefined;
         if (animals.length > limit) {
             const nextItem = animals.pop();
-            // @ts-ignore
             nextCursor = nextItem?.id;
         }
 
@@ -63,16 +61,6 @@ export async function POST(request: Request) {
         if (!imageFile) {
             return NextResponse.json({ error: "Image is required" }, { status: 400 });
         }
-
-        // Import locally to avoid cluttering top-level if needed, or better add import at top
-        // But for now, I'll rely on the import I'll add or the user checking imports.
-        // Wait, I need to add the import statement first or include it in the file.
-        // `replace_file_content` replaces a chunk. I should ensure `uploadAnimalImage` is imported.
-        // I'll add the import in a separate step or assume I'll fix it if I can't do it in one go?
-        // No, I should do it cleanly. 
-        // I will let this replacement error on compilation if missing import and fix it, 
-        // OR better: use MultiReplace to add import AND change function.
-        // I will use `uploadAnimalImage` here.
 
         const imageUrl = await uploadAnimalImage(imageFile);
 

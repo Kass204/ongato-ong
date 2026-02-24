@@ -12,9 +12,6 @@ const s3 = new S3Client({
 
 const BUCKET = process.env.SUPABASE_S3_BUCKET || "animals";
 
-// Derives the public URL from the S3 endpoint
-// Endpoint: https://<project>.supabase.co/storage/v1/s3
-// Public:   https://<project>.supabase.co/storage/v1/object/public/<bucket>/<key>
 function getPublicUrl(key: string): string {
     const endpoint = process.env.SUPABASE_S3_ENDPOINT!;
     const baseUrl = endpoint.replace("/storage/v1/s3", "");
@@ -44,14 +41,9 @@ export async function uploadAnimalImage(file: File): Promise<string> {
 export async function deleteAnimalImage(imageUrl: string): Promise<void> {
     if (!imageUrl) return;
 
-    // Extract the key from the public URL
-    // URL format: https://<project>.supabase.co/storage/v1/object/public/<bucket>/<key>
     const marker = `/object/public/${BUCKET}/`;
     const idx = imageUrl.indexOf(marker);
-    if (idx === -1) {
-        console.error("Could not extract key from image URL:", imageUrl);
-        return;
-    }
+    if (idx === -1) return;
 
     const key = imageUrl.substring(idx + marker.length);
 
@@ -63,6 +55,6 @@ export async function deleteAnimalImage(imageUrl: string): Promise<void> {
             })
         );
     } catch (error) {
-        console.error("Error deleting image from storage:", error);
+        console.error("Error deleting image:", error);
     }
 }

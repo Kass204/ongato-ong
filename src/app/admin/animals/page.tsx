@@ -37,7 +37,6 @@ export default function AdminAnimalsPage() {
     const [loading, setLoading] = useState(true);
     const [nextCursor, setNextCursor] = useState<string | undefined>();
 
-    // Wrapper que redireciona para login se a sessão expirou (401)
     async function authFetch(url: string, opts?: RequestInit): Promise<Response> {
         const res = await fetch(url, opts);
         if (res.status === 401) {
@@ -47,7 +46,7 @@ export default function AdminAnimalsPage() {
         return res;
     }
 
-    // Modal state
+
     const [modalOpen, setModalOpen] = useState(false);
     const [editingId, setEditingId] = useState<string | null>(null);
     const [form, setForm] = useState<AnimalForm>(emptyForm);
@@ -55,13 +54,13 @@ export default function AdminAnimalsPage() {
     const [submitError, setSubmitError] = useState("");
     const [imagePreview, setImagePreview] = useState<string | null>(null);
 
-    // Delete confirm
+
     const [deleteId, setDeleteId] = useState<string | null>(null);
     const [deleting, setDeleting] = useState(false);
 
     const fileInputRef = useRef<HTMLInputElement>(null);
 
-    // ── Fetch animals ──
+
     async function fetchAnimals(cursor?: string) {
         try {
             const url = cursor
@@ -77,7 +76,7 @@ export default function AdminAnimalsPage() {
             }
             setNextCursor(data.nextCursor);
         } catch {
-            // silently fail
+
         } finally {
             setLoading(false);
         }
@@ -87,13 +86,13 @@ export default function AdminAnimalsPage() {
         fetchAnimals();
     }, []);
 
-    // ── Logout ──
+
     async function handleLogout() {
         await fetch("/api/auth/logout", { method: "POST" });
         router.push("/");
     }
 
-    // ── Open modal ──
+
     function openCreate() {
         setEditingId(null);
         setForm(emptyForm);
@@ -124,7 +123,7 @@ export default function AdminAnimalsPage() {
         setImagePreview(null);
     }
 
-    // ── Image preview ──
+
     function handleImageChange(file: File | null) {
         setForm((f) => ({ ...f, image: file }));
         if (file) {
@@ -134,7 +133,7 @@ export default function AdminAnimalsPage() {
         }
     }
 
-    // ── Submit ──
+
     async function handleSubmit(e: FormEvent) {
         e.preventDefault();
         setSubmitting(true);
@@ -175,7 +174,7 @@ export default function AdminAnimalsPage() {
         }
     }
 
-    // ── Delete ──
+
     async function handleDelete() {
         if (!deleteId) return;
         setDeleting(true);
@@ -185,7 +184,7 @@ export default function AdminAnimalsPage() {
             setLoading(true);
             fetchAnimals();
         } catch {
-            // silently fail
+
         } finally {
             setDeleting(false);
         }

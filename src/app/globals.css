@@ -76,51 +76,55 @@ textarea {
   color: inherit;
 }
 
-/* ── Scrollbar ── */
+
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.1);
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.2);
 }
 
-/* ── Animated gradient background ── */
+
 .bg-gradient-animated {
-  background: linear-gradient(
-    135deg,
-    #0b0d17 0%,
-    #1a1040 25%,
-    #0b0d17 50%,
-    #0d1a2e 75%,
-    #0b0d17 100%
-  );
+  background: linear-gradient(135deg,
+      #0b0d17 0%,
+      #1a1040 25%,
+      #0b0d17 50%,
+      #0d1a2e 75%,
+      #0b0d17 100%);
   background-size: 400% 400%;
   animation: gradientShift 15s ease infinite;
 }
 
 @keyframes gradientShift {
+
   0%,
   100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
 }
 
-/* ── Fade-in animation ── */
+
 @keyframes fadeIn {
   from {
     opacity: 0;
     transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -131,7 +135,7 @@ textarea {
   animation: fadeIn 0.5s var(--transition-normal) both;
 }
 
-/* ── Glass card ── */
+
 .glass-card {
   background: var(--bg-glass);
   border: 1px solid var(--border-glass);
@@ -144,7 +148,7 @@ textarea {
   border-color: var(--border-glass-hover);
 }
 
-/* ── Buttons ── */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -163,6 +167,7 @@ textarea {
   color: #fff;
   box-shadow: var(--shadow-sm);
 }
+
 .btn-primary:hover {
   background: var(--accent-hover);
   box-shadow: var(--shadow-glow);
@@ -173,6 +178,7 @@ textarea {
   background: var(--danger-soft);
   color: var(--danger);
 }
+
 .btn-danger:hover {
   background: var(--danger);
   color: #fff;
@@ -183,6 +189,7 @@ textarea {
   color: var(--text-secondary);
   border: 1px solid var(--border-glass);
 }
+
 .btn-ghost:hover {
   background: var(--bg-card-hover);
   color: var(--text-primary);
@@ -194,7 +201,7 @@ textarea {
   font-size: 0.8125rem;
 }
 
-/* ── Inputs ── */
+
 .input {
   width: 100%;
   padding: 10px 14px;
@@ -206,9 +213,11 @@ textarea {
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
   outline: none;
 }
+
 .input::placeholder {
   color: var(--text-muted);
 }
+
 .input:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
@@ -222,7 +231,7 @@ textarea {
   color: var(--text-secondary);
 }
 
-/* ── Modal overlay ── */
+
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -239,6 +248,7 @@ textarea {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -262,13 +272,14 @@ textarea {
     opacity: 0;
     transform: scale(0.95) translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
   }
 }
 
-/* ── Table ── */
+
 .table-container {
   width: 100%;
   overflow-x: auto;
@@ -309,7 +320,7 @@ textarea {
   background: var(--bg-card);
 }
 
-/* ── Badge ── */
+
 .badge {
   display: inline-flex;
   align-items: center;
@@ -321,7 +332,7 @@ textarea {
   color: var(--accent);
 }
 
-/* ── Thumbnail ── */
+
 .thumbnail {
   width: 40px;
   height: 40px;
@@ -330,7 +341,7 @@ textarea {
   border: 1px solid var(--border-glass);
 }
 
-/* ── Spinner ── */
+
 .spinner {
   width: 20px;
   height: 20px;

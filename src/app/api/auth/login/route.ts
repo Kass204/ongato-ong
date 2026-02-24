@@ -31,7 +31,7 @@ export async function POST(request: Request) {
         session.user = {
             id: user.id,
             name: user.name,
-            isAdmin: true, // Assuming all logins are admins for now as there's only one Login table
+            isAdmin: true,
         };
         await session.save();
 

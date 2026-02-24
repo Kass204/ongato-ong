@@ -5,7 +5,6 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { uploadAnimalImage, deleteAnimalImage } from "@/lib/supabase";
 
-// Helper to check admin session
 async function ensureAdmin() {
     const session = await getIronSession<SessionData>(await cookies(), sessionOptions);
     if (!session.user?.isAdmin) {
@@ -53,7 +52,6 @@ export async function PATCH(
     try {
         const formData = await request.formData();
 
-        // Extract fields
         const name = formData.get("name") as string | null;
         const age = formData.get("age");
         const gender = formData.get("gender") as string | null;
@@ -69,7 +67,6 @@ export async function PATCH(
         if (type) updateData.type = type;
 
         if (imageFile) {
-            // Find existing animal to get old image URL
             const existingAnimal = await prisma.animal.findUnique({
                 where: { id },
                 select: { imageUrl: true },
